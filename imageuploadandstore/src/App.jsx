@@ -1,10 +1,12 @@
 import { Upload } from 'lucide-react';
 import {ToastContainer , toast} from 'react-toastify'
+import { imagestore } from './Store/imagestore';
 
 const Max_Size = (5*1024*1024)
 
 const App = () => {
-  const chooseFile = (e)=>{
+    const {images ,setImage}  = imagestore()
+    const chooseFile = (e)=>{
     const input = e.target 
     const file = input.files[0]
     if(!file.type.startsWith("image/"))
@@ -12,7 +14,21 @@ const App = () => {
     if(file.size > Max_Size)
       return toast.error("file size should be less than 5MB",{position:'top-center'})
     console.log(file)
+  
+
+  const filereader = new FileReader()
+  filereader.readAsDataURL(file)
+  filereader.onload = ()=>{
+    console.log(filereader.result)
+    setImage([{
+      id : Date.now(),
+      name : file.name,
+      createdAt : new Date() ,
+      size : file.size,
+      binary : filereader.result
+    }])
   }
+}
   return (
     <div className='bg-slate-900 min-h-screen text-center text-white p-2'>
       <h1 className='text-4xl font-bold'>Image Storage</h1>
