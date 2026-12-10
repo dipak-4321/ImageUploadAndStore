@@ -20,13 +20,13 @@ const App = () => {
   filereader.readAsDataURL(file)
   filereader.onload = ()=>{
     console.log(filereader.result)
-    setImage([{
+    setImage({
       id : Date.now(),
       name : file.name,
       createdAt : new Date() ,
       size : file.size,
       binary : filereader.result
-    }])
+    })
   }
 }
   return (
@@ -37,6 +37,14 @@ const App = () => {
         <p className='font-medium'>Upload Photo</p>
         <input onChange={chooseFile} type="file" name="" id=""  className='absolute top-0 left-0 h-full w-full opacity-0'/>
       </button>
+      <div className='h-full w-full flex gap-8 rounded flex-wrap justify-center'>
+      {images.map((item,idx)=>(
+        <div key={idx} className='h-44 w-70 rounded-xl overflow-hidden'>
+          <img src={item.binary} alt="error" className='h-full w-full object-cover' />
+        {console.log(item)}
+        </div>
+      ))}
+      </div>
       <ToastContainer />
     </div>
   )
