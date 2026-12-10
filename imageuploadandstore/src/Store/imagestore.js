@@ -1,0 +1,13 @@
+import {create} from 'zustand';
+import {persist} from 'zustand/middleware';
+
+export const imagestore = create(persist((set)=>(
+    {
+    images : [],
+    setImage : (payload)=>set((state)=>({
+        images : [...state.images , payload]
+    }))
+}
+),
+{name : "image-store"}
+))

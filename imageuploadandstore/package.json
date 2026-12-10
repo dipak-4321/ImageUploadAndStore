@@ -15,7 +15,8 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-toastify": "^11.2.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
