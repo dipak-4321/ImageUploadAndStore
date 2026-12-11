@@ -1,6 +1,7 @@
 import { Upload } from 'lucide-react';
 import {ToastContainer , toast} from 'react-toastify'
 import { imagestore } from './Store/imagestore';
+import { Trash } from 'lucide-react';
 
 const Max_Size = (5*1024*1024)
 
@@ -32,16 +33,23 @@ const App = () => {
   return (
     <div className='bg-slate-900 min-h-screen text-center text-white p-2'>
       <h1 className='text-4xl font-bold'>Image Storage</h1>
-      <button className='relative bg-[linear-gradient(131deg,#191fc8,#5ac742)]  active:scale-95 hover:border-2 hover:border-fuchsia-500 hover:scale-105 rounded flex flex-col items-center mx-auto my-6 h-45 w-140 justify-center '>
+      <button className='relative bg-[linear-gradient(131deg,#191fc8,#5ac742)]  active:scale-95 hover:border-2 hover:border-blue-500 hover:scale-105 rounded flex flex-col items-center mx-auto my-6 h-45 w-140 justify-center'>
         <Upload size={56} color="#ffffff" strokeWidth={1} />
         <p className='font-medium'>Upload Photo</p>
         <input onChange={chooseFile} type="file" name="" id=""  className='absolute top-0 left-0 h-full w-full opacity-0'/>
       </button>
       <div className='h-full w-full flex gap-8 rounded flex-wrap justify-center'>
       {images.map((item,idx)=>(
-        <div key={idx} className='h-44 w-70 rounded-xl overflow-hidden'>
-          <img src={item.binary} alt="error" className='h-full w-full object-cover' />
-        {console.log(item)}
+        <div key={idx} className='h-67 w-70 rounded-xl overflow-hidden bg-slate-800'>
+          <div className='h-full w-full'>
+            <img src={item.binary} alt="error" className='h-44 w-full object-cover' />
+            <h5 className='text-[14px]'>{item.name}</h5> 
+            <h5 className='text-[13px]'>{((item.size)/(1024*1024)).toFixed(1)}Mb</h5> 
+            <div className='flex justify-center gap-6 mx-7 my-1'>
+              <button className='w-full bg-green-500 py-1 rounded active:scale-105'>Download</button>
+              <button className='bg-rose-500 p-2 rounded-full active:scale-105'><Trash/></button>
+            </div>
+          </div>
         </div>
       ))}
       </div>
