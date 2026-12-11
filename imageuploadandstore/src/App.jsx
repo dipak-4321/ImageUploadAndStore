@@ -39,15 +39,15 @@ const App = () => {
   }
   return (
     <div className='bg-slate-900 min-h-screen text-center text-white p-2'>
-      <h1 className='text-4xl font-bold'>Image Storage</h1>
-      <button className='relative bg-[linear-gradient(131deg,#191fc8,#5ac742)]  active:scale-95 hover:border-2 hover:border-blue-500 hover:scale-105 rounded flex flex-col items-center mx-auto my-6 h-45 w-140 justify-center'>
+      <h1 className='md:text-4xl text-2xl font-bold'>Image Storage</h1>
+      <button className='relative bg-[linear-gradient(131deg,#191fc8,#5ac742)]  active:scale-95 hover:border-2 hover:border-blue-500 hover:scale-105 rounded flex flex-col items-center mx-auto my-6 md:h-45 h-25 md:w-140 w-80 justify-center'>
         <Upload size={56} color="#ffffff" strokeWidth={1} />
         <p className='font-medium'>Upload Photo</p>
         <input onChange={chooseFile} type="file" name="" id=""  className='absolute top-0 left-0 h-full w-full opacity-0'/>
       </button>
       <div className='h-full w-full flex gap-8 rounded flex-wrap justify-center'>
       {images.map((item,idx)=>(
-        <div key={idx} className='h-67 w-70 rounded-xl overflow-hidden bg-slate-800'>
+        <div key={idx} className='h-67 md:w-70 w-100 rounded-xl overflow-hidden bg-slate-800'>
           <div className='h-full w-full'>
             <img src={item.binary} alt="error" className='h-44 w-full object-cover' />
             <h5 className='text-[14px]'>{item.name}</h5> 
