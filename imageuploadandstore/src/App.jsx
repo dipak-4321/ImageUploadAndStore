@@ -6,7 +6,7 @@ import { Trash } from 'lucide-react';
 const Max_Size = (5*1024*1024)
 
 const App = () => {
-    const {images ,setImage}  = imagestore()
+    const {images ,setImage ,deleteImage}  = imagestore()
     const chooseFile = (e)=>{
     const input = e.target 
     const file = input.files[0]
@@ -30,6 +30,13 @@ const App = () => {
     })
   }
 }
+  const downloadfun = (item)=>{
+    const a = document.createElement('a')
+    a.href = item.binary
+    a.download = item.name
+    a.click()
+    a.remove()
+  }
   return (
     <div className='bg-slate-900 min-h-screen text-center text-white p-2'>
       <h1 className='text-4xl font-bold'>Image Storage</h1>
@@ -46,8 +53,12 @@ const App = () => {
             <h5 className='text-[14px]'>{item.name}</h5> 
             <h5 className='text-[13px]'>{((item.size)/(1024*1024)).toFixed(1)}Mb</h5> 
             <div className='flex justify-center gap-6 mx-7 my-1'>
-              <button className='w-full bg-green-500 py-1 rounded active:scale-105'>Download</button>
-              <button className='bg-rose-500 p-2 rounded-full active:scale-105'><Trash/></button>
+              <button className='w-full bg-green-500 py-1 rounded active:scale-105' 
+              onClick={()=>downloadfun(item)}
+              >Download</button>
+              <button 
+              onClick={()=>deleteImage(item.id)}
+              className='bg-rose-500 p-2 rounded-full active:scale-105'><Trash/></button>
             </div>
           </div>
         </div>
