@@ -168,10 +168,6 @@ Image-Storage/
 └── README.md
 ```
 
-*Note: The folder structure is an example. Adjust it according to your actual project.*
-
----
-
 ## 📦 Installation and Setup
 
 Follow these steps to run the project locally.
